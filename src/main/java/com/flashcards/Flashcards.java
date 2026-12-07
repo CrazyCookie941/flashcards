@@ -28,13 +28,16 @@ public class Flashcards
 
         CardRepository repo = new CardRepository();
         Scanner scanner = new Scanner(System.in);
-        newCards.addAll(repo.loadCards(newLimit));
+        newCards.addAll(repo.loadNewCards(newLimit));
+        reviewCards.addAll(repo.loadDueCards(reviewLimit));
 
         System.out.println("Welcome back! Today you have " + newCards.size() + " new cards to study and " + reviewCards.size() + " review cards to study.");
         System.out.println("Press Enter to begin");
         scanner.nextLine();
 
-        List<Card> studyQueue = new ArrayList<>(newCards);
+        List<Card> studyQueue = new ArrayList<>();
+        studyQueue.addAll(reviewCards);
+        studyQueue.addAll(newCards);
 
         while (!studyQueue.isEmpty())
         {
@@ -72,6 +75,7 @@ public class Flashcards
                 }
 
                 currentCard.review(grade, desiredRetention);
+                repo.saveProgrss(currentCard);
                 if (grade > 1 && !reviewCards.contains(currentCard)) { reviewCards.add(currentCard); }
                 reviewCards.add(currentCard);
                 clearScreen();
