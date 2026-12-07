@@ -1,45 +1,44 @@
 package com.flashcards;
 
 import java.util.Scanner;
+import java.util.List;
 
 public class Flashcards 
 {
     public static void main(String[] args)
     {
         Scanner scanner = new Scanner(System.in);
+        CardRepository repo = new CardRepository();
 
-        Card testCard = new Card();
+        List<Card> deck = repo.loadCards(10);
 
-        testCard.question = "こんにちは";
-        testCard.answer = "hello";
-        testCard.rating = 0;
-
-        System.out.println(testCard.question);
-        String answer = scanner.nextLine();
-
-        System.out.println(testCard.answer);
-
-        System.out.println("H(ard) / M(edium) / E(asy)");
-        String difficulty = scanner.nextLine();
-
-        switch (difficulty)
+        for (Card currentCard : deck)
         {
-            case "H":
-                testCard.rating = 3;
+            System.out.println(currentCard.question);
+            scanner.nextLine();
 
-            case "M":
-                testCard.rating = 2;
+            System.out.println(currentCard.answer);
+            System.out.println("H(ard) / M(edium) / E(asy)");
+            String difficulty = scanner.nextLine();
 
-            case "E":
-                testCard.rating = 1;
+            switch (difficulty.toUpperCase())
+            {
+                case "H":
+                    currentCard.rating = 3;
+                    break;
+
+                case "M":
+                    currentCard.rating = 2;
+                    break;
+
+                case "E":
+                    currentCard.rating = 1;
+                    break;
+            }
+
+            System.out.println('\n');
         }
 
         scanner.close();
-    }
-
-    public static void clearScreen() 
-    {  
-        System.out.print("\033[H\033[2J");  
-        System.out.flush();  
     }
 }
