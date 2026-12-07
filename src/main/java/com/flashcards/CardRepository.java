@@ -3,6 +3,7 @@ package com.flashcards;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.time.LocalDate;
 
 public class CardRepository 
 {
@@ -13,8 +14,7 @@ public class CardRepository
         List<Card> cards = new ArrayList<>();
         String sql = "SELECT flds FROM notes ORDER BY RANDOM() LIMIT ?";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL); 
-            PreparedStatement pstmt = conn.prepareStatement(sql))
+        try (Connection conn = DriverManager.getConnection(DB_URL); PreparedStatement pstmt = conn.prepareStatement(sql))
         {
             pstmt.setInt(1, limit);
             ResultSet rs = pstmt.executeQuery();
@@ -26,7 +26,7 @@ public class CardRepository
                 Card card = new Card();
                 card.question = cleanHtml(fields[0]);
                 card.reading = cleanHtml(fields[1]);
-                card.answer = fields.length > 1 ? cleanHtml(fields[2]) : "";
+                card.answer = fields.length > 2 ? cleanHtml(fields[2]) : "";
                 card.rating = 0;
 
                 cards.add(card);

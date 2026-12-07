@@ -1,21 +1,38 @@
 package com.flashcards;
 
 import java.util.Scanner;
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Collections;
+import java.util.Properties;
 
-public class Flashcards 
+public class Flashcards
 {
     public static List<Card> newCards = new ArrayList<>();
     public static List<Card> reviewCards = new ArrayList<>();
 
     public static void main(String[] args)
     {
-        Scanner scanner = new Scanner(System.in);
-        CardRepository repo = new CardRepository();
+        String settingsPath = "settings.properties";
 
-        newCards.addAll(repo.loadCards(10));
+        Properties props = new Properties();
+        try (FileInputStream in = new FileInputStream(settingsPath)) { props.load(in); }
+        catch (IOException e) { System.out.println("Could not load " + settingsPath); }
+
+        int newLimit = Integer.parseInt(props.getProperty("daily_new_limit", "10"));
+        int reviewLimit = Integer.parseInt(props.getProperty("daily_review_limit", "20"));
+        boolean showReading = Boolean.parseBoolean(props.getProperty("show_reading", "true"));
+        double desiredRetention = Double.parseDouble(props.getProperty("desired_retention", "0.90"));
+
+        CardRepository repo = new CardRepository();
+        Scanner scanner = new Scanner(System.in);
+        newCards.addAll(repo.loadCards(newLimit));
+
+        System.out.println("Welcome back! Today you have " + newCards.size() + " new cards to study and " + reviewCards.size() + " review cards to study.");
+        System.out.println("Press Enter to begin");
+        scanner.nextLine();
 
         List<Card> studyQueue = new ArrayList<>(newCards);
 
@@ -25,7 +42,8 @@ public class Flashcards
 
             for (Card currentCard : studyQueue)
             {
-                System.out.println(currentCard.question + " (" + currentCard.reading + ")");
+                if (showReading) { System.out.println(currentCard.question + " (" + currentCard.reading + ")"); }
+                else { System.out.println(currentCard.question); }
                 scanner.nextLine();
 
                 System.out.println(currentCard.answer);
@@ -53,7 +71,7 @@ public class Flashcards
                         break;
                 }
 
-                currentCard.review(grade);
+                currentCard.review(grade, desiredRetention);
                 if (grade > 1 && !reviewCards.contains(currentCard)) { reviewCards.add(currentCard); }
                 reviewCards.add(currentCard);
                 clearScreen();

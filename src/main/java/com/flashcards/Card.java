@@ -5,6 +5,7 @@ import java.time.temporal.ChronoUnit;
 
 public class Card 
 {
+    public long id;
     public String question;
     public String answer;
     public String reading;
@@ -15,7 +16,7 @@ public class Card
     public LocalDate lastReview = null;
     public LocalDate dueDate = LocalDate.now();
 
-    public void review(int grade)
+    public void review(int grade, double desiredRetention)
     {
         this.rating = grade;
         LocalDate today = LocalDate.now();
@@ -34,7 +35,7 @@ public class Card
             this.difficulty = FSRSScheduler.nextDifficulty(this.difficulty, grade);
         }
 
-        int intervalDays = FSRSScheduler.nextInterval(this.stability, 0.90);
+        int intervalDays = FSRSScheduler.nextInterval(this.stability, desiredRetention);
         this.lastReview = today;
         this.dueDate = today.plusDays(intervalDays);
     }

@@ -21,7 +21,7 @@ public class FSRSScheduler
     //initial difficulty, first time seeing a card
     public static double initDifficulty(int grade)
     {
-        double d = weights[4] = Math.exp(weights[5] * (grade - 1)) + 1;
+        double d = weights[4] - Math.exp(weights[5] * (grade - 1)) + 1;
         return clampDifficulty(d);
     }
 
@@ -56,7 +56,7 @@ public class FSRSScheduler
 
         double growth = 1.0 + Math.exp(weights[8])
                             * (11.0 - d)
-                            * Math.pow(s, -weights[19])
+                            * Math.pow(s, -weights[9])
                             * (Math.exp(weights[10] * (1.0 - r)) - 1.0)
                             * hardPenalty
                             * easyBonus;
