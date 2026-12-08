@@ -1,0 +1,35 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.flashcards</groupId>
+    <artifactId>flashcards</artifactId>
+    <version>1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>flashcards-cli</artifactId>
+  <packaging>jar</packaging>
+  <name>flashcards-cli</name>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.flashcards</groupId>
+      <artifactId>flashcards-core</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.0</version>
+        <configuration>
+          <mainClass>com.flashcards.cli.Flashcards</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

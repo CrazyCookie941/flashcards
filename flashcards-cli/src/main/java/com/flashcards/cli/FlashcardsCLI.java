@@ -1,4 +1,6 @@
-package com.flashcards;
+package com.flashcards.cli;
+import com.flashcards.Card;
+import com.flashcards.CardRepository;
 
 import java.util.Scanner;
 import java.io.FileInputStream;
@@ -8,7 +10,7 @@ import java.util.List;
 import java.util.Collections;
 import java.util.Properties;
 
-public class Flashcards
+public class FlashcardsCLI
 {
     public static List<Card> newCards = new ArrayList<>();
     public static List<Card> reviewCards = new ArrayList<>();

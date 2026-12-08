@@ -20,7 +20,7 @@ public class CardRepository
                      "last_review TEXT, " +
                      "due_date TEXT)";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL); Statement stmt = conn.createStatement()) { stmt.executeQuery(sql); }
+        try (Connection conn = DriverManager.getConnection(DB_URL); Statement stmt = conn.createStatement()) { stmt.executeUpdate(sql); }
         catch (SQLException e) { System.out.println("Error initialising progress table: " + e.getMessage()); }
     }
 
@@ -47,7 +47,7 @@ public class CardRepository
 
     public void saveProgrss(Card card)
     {
-        String sql = "INSER OR REPLACE INTO progress (note_id, stability, difficulty, last_review, due_date " +
+        String sql = "INSERT OR REPLACE INTO progress (note_id, stability, difficulty, last_review, due_date) " +
                      "VALUES (?, ?, ?, ?, ?)";
 
         try (Connection conn = DriverManager.getConnection(DB_URL); PreparedStatement pstmt = conn.prepareStatement(sql))
