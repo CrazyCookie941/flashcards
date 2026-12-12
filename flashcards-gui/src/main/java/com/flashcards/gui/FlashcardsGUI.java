@@ -96,9 +96,17 @@ public class FlashcardsGUI
 
         window.add(label, BorderLayout.CENTER);
         window.add(bottomPanel, BorderLayout.SOUTH);
-        window.add(countsPanel, BorderLayout.NORTH);
+        JButton settingsButton = new JButton("Settings");
+        settingsButton.addActionListener(event -> 
+        {
+            SettingsDialog.open(window, settings);
+            answerField.requestFocusInWindow();
+        });
+        JPanel topPanel = new JPanel(new BorderLayout());
+        topPanel.add(settingsButton, BorderLayout.WEST);
+        topPanel.add(countsPanel, BorderLayout.EAST);
+        window.add(topPanel, BorderLayout.NORTH);
         window.setLocationRelativeTo(null);
-
         showQuestion();
         window.setVisible(true);
         answerField.requestFocusInWindow();
