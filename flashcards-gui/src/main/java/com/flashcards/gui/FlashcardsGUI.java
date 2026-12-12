@@ -9,7 +9,6 @@ import javax.swing.JTextField;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
-import javax.swing.border.Border;
 
 import java.awt.BorderLayout;
 import java.awt.Font;
@@ -17,6 +16,11 @@ import java.awt.CardLayout;
 import java.awt.GridLayout;
 import java.util.ArrayList;
 import java.util.List;
+import java.awt.Color;
+import java.awt.FlowLayout;
+
+import com.formdev.flatlaf.FlatDarkLaf;
+
 
 public class FlashcardsGUI 
 {
@@ -29,6 +33,9 @@ public class FlashcardsGUI
 
     private final CardLayout buttonLayout = new CardLayout();
     private final JPanel buttonArea = new JPanel(buttonLayout);
+    private final JLabel newCount = new JLabel("0");
+    private final JLabel againCount = new JLabel("0");
+    private final JLabel reviewCount = new JLabel("0");
 
     public FlashcardsGUI()
     {
@@ -44,6 +51,7 @@ public class FlashcardsGUI
 
     public static void main(String[] args)
     {
+        FlatDarkLaf.setup();
         FlashcardsGUI gui = new FlashcardsGUI();
         SwingUtilities.invokeLater(() -> gui.BuildWindow());;
     }
@@ -73,8 +81,22 @@ public class FlashcardsGUI
         bottomPanel.add(answerField, BorderLayout.NORTH);
         bottomPanel.add(buttonArea, BorderLayout.SOUTH);
 
+        Font countFont = new Font("SansSerif", Font.BOLD, 16);
+        newCount.setFont(countFont);
+        againCount.setFont(countFont);
+        reviewCount.setFont(countFont);
+        newCount.setForeground(new Color(0x5CC96B));
+        againCount.setForeground(new Color(0xF07178));
+        reviewCount.setForeground(new Color(0x61AFEF));
+
+        JPanel countsPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 6));
+        countsPanel.add(newCount);
+        countsPanel.add(againCount);
+        countsPanel.add(reviewCount);
+
         window.add(label, BorderLayout.CENTER);
         window.add(bottomPanel, BorderLayout.SOUTH);
+        window.add(countsPanel, BorderLayout.NORTH);
         window.setLocationRelativeTo(null);
 
         showQuestion();
@@ -91,6 +113,8 @@ public class FlashcardsGUI
 
     private void showQuestion()
     {
+        updateCounts();
+        
         Card card = session.getCurrentCard();
         if (card == null)
         {
@@ -98,7 +122,7 @@ public class FlashcardsGUI
             return;
         }
 
-        label.setText(cardHtml(card, false, ""));
+        label.setText(cardHtml(card, false));
         answerField.setText("");
         answerField.setEnabled(true);
         buttonLayout.show(buttonArea, "question");
@@ -110,7 +134,7 @@ public class FlashcardsGUI
         Card card = session.getCurrentCard();
         if (card == null) { return; }
 
-        label.setText(cardHtml(card, true, answerField.getText()));
+        label.setText(cardHtml(card, true));
         answerField.setEditable(true);
         buttonLayout.show(buttonArea, "grade");
     }
@@ -130,7 +154,7 @@ public class FlashcardsGUI
         buttonLayout.show(buttonArea, "question");
     }
 
-    private String cardHtml(Card card, boolean showAnswer, String typed)
+    private String cardHtml(Card card, boolean showAnswer)
     {
         StringBuilder html = new StringBuilder("<html><div style='text-align:center'>");
 
@@ -150,8 +174,10 @@ public class FlashcardsGUI
         return html.toString();
     }
 
-    private static String escapeHtml(String text)
+    private void updateCounts()
     {
-        return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+        newCount.setText(String.valueOf(session.newCount()));
+        againCount.setText(String.valueOf(session.againCount()));
+        reviewCount.setText(String.valueOf(session.reviewCount()));
     }
 }

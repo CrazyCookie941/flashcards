@@ -3,6 +3,8 @@ package com.flashcards;
 import java.util.Deque;
 import java.util.ArrayDeque;
 import java.util.List;
+import java.time.LocalDate;
+import java.util.function.Predicate;
 
 public class StudySession 
 {
@@ -33,4 +35,17 @@ public class StudySession
 
     public int remaining() { return studyQueue.size(); }
     public boolean isFinished() { return studyQueue.isEmpty(); }
+    public int newCount() { return count(card -> card.lastReview == null); }
+    public int againCount() { return count(card -> card.lastReview != null && card.lastReview.equals(LocalDate.now())); }
+    public int reviewCount() { return count(card -> card.lastReview != null && !card.lastReview.equals(LocalDate.now())); }
+
+    private int count(Predicate<Card> test)
+    {
+        int total = 0;
+        for (Card card : studyQueue)
+        {
+            if (test.test(card)) { total++; }
+        }
+        return total;
+    }
 }
