@@ -1,14 +1,12 @@
 package com.flashcards.cli;
 import com.flashcards.Card;
 import com.flashcards.CardRepository;
+import com.flashcards.Settings;
 import com.flashcards.StudySession;
 
 import java.util.Scanner;
-import java.io.FileInputStream;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Properties;
 
 public class FlashcardsCLI
 {
@@ -17,22 +15,19 @@ public class FlashcardsCLI
 
     public static void main(String[] args)
     {
-        String settingsPath = "settings.properties";
-        Properties props = new Properties();
-        try (FileInputStream in = new FileInputStream(settingsPath)) { props.load(in); }
-        catch (IOException e) { System.out.println("Could not load " + settingsPath); }
+        Settings settings = Settings.load();
 
-        int newLimit = Integer.parseInt(props.getProperty("daily_new_limit", "10"));
-        int reviewLimit = Integer.parseInt(props.getProperty("daily_review_limit", "20"));
-        boolean showReading = Boolean.parseBoolean(props.getProperty("show_reading", "true"));
-        double desiredRetention = Double.parseDouble(props.getProperty("desired_retention", "0.90"));
+        int newLimit = settings.dailyNewLimit;
+        int reviewLimit = settings.dailyReviewLimit;
+        boolean showReading = settings.showReading;
+        double desiredRetention = settings.desiredRetention;
 
         CardRepository repo = new CardRepository();
         Scanner scanner = new Scanner(System.in);
         List<Card> newCards = repo.loadNewCards(newLimit);
         List<Card> dueCards = repo.loadDueCards(reviewLimit);
 
-        System.out.println("Welcome back! Today you have " + newCards.size() + " new cards to study and " + reviewCards.size() + " review cards to study.");
+        System.out.println("Welcome back! Today you have " + newCards.size() + " new cards to study and " + dueCards.size() + " review cards to study.");
         System.out.println("Press Enter to begin");
         scanner.nextLine();
 
